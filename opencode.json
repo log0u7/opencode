@@ -12,9 +12,9 @@
   "plugins": [
     "./plugins/caveman",
     "@slkiser/opencode-quota@6.3.0",
-    {"package": "@log0u7/opencode-mesh@0.33.5", "options": {"bind": "lan"}},
+    {"package": "@log0u7/opencode-mesh@0.34.9", "options": {"bind": "lan"}},
     "@log0u7/opencode-watt@0.7.0",
-    {"package": "@log0u7/opencode-memory@0.25.0", "options": {"caveman": "auto"}},
+    {"package": "@log0u7/opencode-memory@0.26.1", "options": {"caveman": "auto"}},
     "@dietrichgebert/ponytail@5.3.3",
     /*{
     //  "package": "@plannotator/opencode@0.29.1",
@@ -175,25 +175,25 @@
     "keep": { "tokens": 6000 },
     "buffer": "10%"
   },
-  "model": "openrouter/z-ai/glm-5.3-flash",
+  "model": "openrouter/z-ai/glm-5.3-flash:exacto",
   "agents": {
     "build": {
-      "model": "openrouter/z-ai/glm-5.3-flash",
+      "model": "openrouter/z-ai/glm-5.3-flash:exacto",
       "color": "#56b6c2"
     },
     "plan": {
-      "model": "openrouter/z-ai/glm-5.3-flash",
+      "model": "openrouter/z-ai/glm-5.3-flash:exacto",
       "color": "#f5a742"
     },
     "general": {
-      "model": "openrouter/z-ai/glm-5.3-flash"
+      "model": "openrouter/z-ai/glm-5.3-flash:exacto"
     },
     "explore": {
-      "model": "openrouter/z-ai/glm-5.3-flash#explore",
+      "model": "openrouter/z-ai/glm-5.3-flash:exacto#explore",
       "steps": 60
     },
     "title": {
-      "model": "openrouter/z-ai/glm-5.3-flash"
+      "model": "openrouter/z-ai/glm-5.3-flash:exacto"
     }
   },
   "share": "disabled",
@@ -274,7 +274,7 @@
     "openrouter": {
       "models": {
         "z-ai/glm-5.3-flash": {
-          "modelID": "z-ai/glm-5.3-flash",
+          "modelID": "z-ai/glm-5.3-flash:exacto",
           "name": "GLM-5.3-Flash (da game changer)",
           "variants": [
             {
