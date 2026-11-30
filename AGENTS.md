@@ -104,7 +104,7 @@ Todo list is single truth for "where are we": read before act, update the moment
 
 - Tag = the epic (feature area, repo, workstream): `[MESH]`, `[MEMORY]`, `[DOCS]`, `[INFRA]`. One tag per item, CAPS, short.
 - Item = one outcome + exact state, remaining work only, not a theme: `[<project>:<epic>] @owner <what remains> ; <blocker / deadline>`. ~140 chars, detail to memory. One chained step = one item. Good: `[MESH] 0.11.0 TLS - builder DER + pinning - in flight`. Bad: `TLS stuff`.
-- Blocked = `pending - BLOCKED[<owner>:<what>]` (owner: OPER / ORQ / mailbox / env). Backlog = one `[BACKLOG]` item, not scattered pendings. Prune every round.
+- Blocked = `pending - BLOCKED[<owner>:<what>]` (owner: OPER / ORQ / mailbox / env). Backlog = one `[BACKLOG:<project>:<epic>:<lane>]` item, not scattered pendings. Prune every round.
 - Passive watch = one item with explicit cadence: `[<me>:<lane>] watch X - 0 hits (check 24h)`.
 - % never in item; ETA only hard calendar deadline. No duplication with the status field.
 - Convention FROZEN: changes only by PO decision. History lives in transcripts + memory.
