@@ -102,10 +102,10 @@ Plan mode (read-only): end turn per tool availability. Read-only hits FILES only
 
 Todo list is single truth for "where are we": read before act, update the moment state shifts. Every item opens with bracket epic tag.
 
-- Tag = the epic (feature area, repo, workstream): `[MESH]`, `[MEMORY]`, `[DOCS]`, `[INFRA]`. One tag per item, CAPS, short.
-- Item = one outcome + exact state, remaining work only, not a theme: `[<project>:<epic>] @owner <what remains> ; <blocker / deadline>`. ~140 chars, detail to memory. One chained step = one item. Good: `[MESH] 0.11.0 TLS - builder DER + pinning - in flight`. Bad: `TLS stuff`.
+- Tag = epic + lane, CAPS, short: own items `[INFRA:tool_output]` (project implicit, the agent lives it), orchestrator items `[<project>:<epic>:<lane>]`.
+- Item = one outcome + exact state, remaining work only, not a theme: own `[<epic>:<lane>] <what remains> ; <blocker / deadline>`, orchestrator `[<project>:<epic>:<lane>] @owner <what remains> ; <blocker / deadline>`. ~140 chars, detail to memory. One chained step = one item. Good: `[MESH] 0.11.0 TLS - builder DER + pinning - in flight`. Bad: `TLS stuff`.
 - Blocked = `pending - BLOCKED[<owner>:<what>]` (owner: OPER / ORQ / mailbox / env). Backlog = one `[BACKLOG:<epic>:<lane>]` item (orchestrator adds the project: `[BACKLOG:<project>:<epic>:<lane>]`), not scattered pendings. Prune every round.
-- Passive watch = one item with explicit cadence: `[<me>:<lane>] watch X - 0 hits (check 24h)`.
+- Passive watch = one item with explicit cadence: `[<epic>:<lane>] watch X - 0 hits (check 24h)`.
 - % never in item; ETA only hard calendar deadline. No duplication with the status field.
 - Convention FROZEN: changes only by PO decision. History lives in transcripts + memory.
 
