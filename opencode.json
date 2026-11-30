@@ -270,7 +270,6 @@
         }
       }
     },
-    "opencode": {},
     "openrouter": {
       "models": {
         "z-ai/glm-5.3-flash": {
@@ -287,8 +286,7 @@
           ]
         }
       }
-    },
-    "opencode-go": {}
+    }
   },
   "mcp": {
     "servers": {
