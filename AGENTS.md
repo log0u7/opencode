@@ -278,6 +278,7 @@ Two agent sessions touching same repo clone caused real harm (wrong-branch commi
 - **Tag re-push**: NEVER re-push existing tag without `git ls-remote` + `protected_tags` check; protected `v*` tag deleted via platform API, never git.
 - **Lifecycle**: push/integrate from worktree; remove worktree once merged. Verify before any commit: `git branch --show-current` + `git status` + `git reflog -5`; re-check after every pause.
 - **Release tag only AFTER merge**, on exact main commit, pushed one by one. Squash merge orphans pre-merge tag. Dependabot PR: bot preps, human approves then merges, no auto-merge.
+- **Config opencode**: aconitum = REF (the only committer/pusher), origin mirrors REF. Other hosts pull-only; host bits (bind, acceptSpawn, ...) = uncommitted local diff, never pushed. Version pins = REF decisions.
 
 ## Changelog
 
