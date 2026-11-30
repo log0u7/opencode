@@ -12,9 +12,9 @@
   "plugins": [
     "./plugins/caveman",
     "@slkiser/opencode-quota@6.3.0",
-    {"package": "@log0u7/opencode-mesh@0.34.9", "options": {"bind": "lan"}},
+    {"package": "@log0u7/opencode-mesh@0.34.9", "options": {"bind": "lan", "debugWake": true}},
     "@log0u7/opencode-watt@0.7.0",
-    {"package": "@log0u7/opencode-memory@0.26.1", "options": {"caveman": "auto"}},
+    {"package": "@log0u7/opencode-memory@0.26.3", "options": {"caveman": "auto"}},
     "@dietrichgebert/ponytail@5.3.3",
     /*{
     //  "package": "@plannotator/opencode@0.29.1",
