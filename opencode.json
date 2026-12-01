@@ -176,25 +176,25 @@
     "keep": { "tokens": 6000 },
     "buffer": "10%"
   },
-  "model": "openrouter/z-ai/glm-5.3-flash:exacto",
+  "model": "openrouter/z-ai/glm-5.3-flash",
   "agents": {
     "build": {
-      "model": "openrouter/z-ai/glm-5.3-flash:exacto",
+      "model": "openrouter/z-ai/glm-5.3-flash",
       "color": "#56b6c2"
     },
     "plan": {
-      "model": "openrouter/z-ai/glm-5.3-flash:exacto",
+      "model": "openrouter/z-ai/glm-5.3-flash",
       "color": "#f5a742"
     },
     "general": {
-      "model": "openrouter/z-ai/glm-5.3-flash:exacto"
+      "model": "openrouter/z-ai/glm-5.3-flash"
     },
     "explore": {
-      "model": "openrouter/z-ai/glm-5.3-flash:exacto#explore",
+      "model": "openrouter/z-ai/glm-5.3-flash#explore",
       "steps": 60
     },
     "title": {
-      "model": "openrouter/z-ai/glm-5.3-flash:exacto"
+      "model": "openrouter/z-ai/glm-5.3-flash"
     }
   },
   "share": "disabled",
