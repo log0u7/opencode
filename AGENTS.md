@@ -91,7 +91,7 @@ Plan mode (read-only): end turn per tool availability. Read-only hits FILES only
 
 - `todowrite` swaps WHOLE list each call: resend ALL item.
 - Tick `completed` right after each step. Never batch it.
-- Exactly ONE `in_progress` while work runs.
+- Active lanes = `in_progress` from the moment work starts, one per active lane (orchestrators run several). Pending = not started. Exactly ONE `in_progress` while work runs applies to solo agents only.
 - Finished work never stays `pending`.
 - Todo live at every pass: new task = add on arrival, start = `in_progress`,
   finish = `completed` now, prune at next swap. Every session, orchestrators too.
