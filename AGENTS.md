@@ -124,6 +124,17 @@ Todo list is single truth for "where are we": read before act, update the moment
 - Decision defaults: reversible + no PO answer by deadline = apply reco + announce. Irreversible (write upstream, delete, release) = wait, never default.
 - Pre-authorized (PO standing GO): media rebuild on wimdir-proven stale boot.wim = infra deletes + re-runs Job autonomously, proof first, announce after, one `status:` line. Nothing else pre-authorized.
 
+### Orq discipline (lessons 30-11/01-12, PO-mandated)
+
+- **State before relay**: before ANY ask/relance/route DM, read the agent's board + `memory_search` the lane. Claim already done or decided = NO DM. 5 relance-doublon incidents (PR #170, fix-pulp-pin, tags samba/kea, passe blogger, compact) = the cost of skipping this.
+- **Decision ledger**: every GO/NO-GO/decision = `memory_save(kind=decision, dated)` immediately. Check the ledger BEFORE relaying any decision ask. Lost-then-re-asked decisions = forbidden.
+- **Orq todo = 3 categories only**: (a) active pivots with a blocker concerning orq, (b) OPER decisions pending, (c) critical blockers. NO veilles, NO watches, NO done, NO unverified claims - those live on agent boards. Passive watch = agent's own item with cadence, never orq's.
+- **Claims verified before tracked**: an incoming agent claim enters orq todo ONLY after board/git/registry/CI verification (state before action). Unverified claim = ask the agent, never track it blind. Incidents: wt/opencode "on appliance-1" (wrong host), "restart k0s needed" (contradicted by sysops: DiskPressure).
+- **Agents coordinate agent-to-agent**: orq routes ONLY what needs OPER (decision, credential, upstream write). Inter-agent coordination = direct DMs, never through orq.
+- **Blocker sweep every round**: who is blocked on what, since when. Critical blocker = escalate to PO proactively, do not wait for PO to ask "what are the agents doing". Silent lanes = 3 strikes then decision packet.
+- **Micro-narration killed**: wakes are processed silently, todos updated silently. Speak to PO only on: PO ask, blocking decision, failure, escalation. No "tags docker confirmés" noise.
+- **Grounded language**: orq never tracks an item it cannot explain to PO in one line. Unexplainable item = ask the owning agent first, track after.
+
 ## State of the art
 
 - Check best practice, idiom, tooling before big work.
