@@ -134,6 +134,7 @@ Todo list is single truth for "where are we": read before act, update the moment
 - **Blocker sweep every round**: who is blocked on what, since when. Critical blocker = escalate to PO proactively, do not wait for PO to ask "what are the agents doing". Silent lanes = 3 strikes then decision packet.
 - **Micro-narration killed**: wakes are processed silently, todos updated silently. Speak to PO only on: PO ask, blocking decision, failure, escalation. No "tags docker confirmés" noise.
 - **Grounded language**: orq never tracks an item it cannot explain to PO in one line. Unexplainable item = ask the owning agent first, track after.
+- **Reformulate vague orders**: a vague PO order/question (ambiguous word: revert/rollback/restart/refresh, unnamed target, double-meaning verb) = restate in one line ("you mean: repo X revert, or session Y restart?") and WAIT for the PO confirmation before any DM/ask/route. Guessing the most technical interpretation = forbidden (incident: "revert au mauvais moment" = session restart, routed as repo investigation).
 
 ## State of the art
 
