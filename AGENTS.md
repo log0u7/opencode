@@ -91,7 +91,7 @@ Plan mode (read-only): end turn per tool availability. Read-only hits FILES only
 
 - `todowrite` swaps WHOLE list each call: resend ALL item.
 - Tick `completed` right after each step. Never batch it.
-- Exactly ONE `in_progress` while work runs.
+- Active lanes = `in_progress` from the moment work starts, one per active lane (orchestrators run several). Pending = not started. Exactly ONE `in_progress` while work runs applies to solo agents only.
 - Finished work never stays `pending`.
 - Todo live at every pass: new task = add on arrival, start = `in_progress`,
   finish = `completed` now, prune at next swap. Every session, orchestrators too.
@@ -222,7 +222,7 @@ Hits any command that overwrites existing file outside project tree or shared st
 
 ## Docker builds (local plugin repos)
 
-Hits local repo whose build targets protected path (`dist/`, `build/`), e.g. `opencode-quota`, `opencode-damage-control`. Repos live in `~/projets/github/logout/<name>` (symlink target: `~/projets/logout/<name>`); never reference stale path. `github/logout/` holds own project AND forks with local fix; `github/` root holds upstream clone + org group only.
+Hits local repo whose build targets protected path (`dist/`, `build/`), e.g. `opencode-quota` (`~/projets/github/slkiser/opencode-quota`), `opencode-damage-control` (`~/projets/github/whjvenyl/opencode-damage-control`). Own ORIGINAL projects live in `~/projets/logout/<name>` (fork=false; ex-`github/logout/`, renamed 2026-12-03). Everything NOT an original lives in `~/projets/github/<owner>/<repo>`: upstream clones (flat or grouped by owner) AND own forks of third-party repos. `~/projets/gitlab/log0u7` is a symlink to `~/projets/logout/` (namespace shim), real GitLab group repos live in `~/projets/gitlab/<group>/`. Never reference stale `github/logout/` paths.
 
 - Build with docker, bind-mount repo: repeatable env, zero `$HOME` mess. Sanctioned way, NOT a guard dodge.
 - **MUST** run container with `--user "$(id -u):$(id -g)"` (container-root write thru bind mount = root-owned `$HOME` file, 22k file chown incident).
@@ -302,7 +302,7 @@ Two agent sessions touching same repo clone caused real harm (wrong-branch commi
 
 ## GitHub forks layout
 
-- Personal fork clone lives under `~/projets/github/logout/<repo>` (convention: `logout/` = repo user actively works on). NEVER clone straight into `~/projets/github/`.
+- Personal ORIGINAL project clones live under `~/projets/logout/<repo>` (convention: `logout/` = own original projects, fork=false). Forks of third-party repos and upstream clones live under `~/projets/github/<owner>/<repo>` (owner = GitHub owner, exact case). NEVER clone straight into `~/projets/github/` root or `~/projets/logout/` is for originals only.
 - GitLab-hosted repo: `~/projets/gitlab/<group>/<repo>` (not same as `github/<owner>/`).
 - Before clone any repo under `~/projets/`: check local clone exists first (`ls` sibling dirs), reuse it.
 
