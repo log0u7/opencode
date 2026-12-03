@@ -33,8 +33,10 @@ flagged UNVERIFIED.
 ## Plugin shape (family-wide)
 
 - `oc-plugin: ["server","tui"]` in package.json; dual entrypoint - v1 hosts call
-  `server()`, v2 hosts call `setup()`. Bare imports = `@opencode/plugin` ONLY, never
-  `@opencode-ai/plugin` (the smoke script audits it: a suite can pass and still ship
+  `server()`, v2 hosts call `setup()`. The V2 graph must never import the v1-only
+  package `@opencode-ai/plugin`: the V1 `server()` shape uses it (mesh plugin.ts,
+  memory, watt import it for their V1 half), the v2 file imports `@opencode/plugin`
+  ONLY (the smoke script audits the V2 graph: a suite can pass and still ship
   `require()` calls the published ESM cannot run - smoke-dist catches it).
 - guardtrail = V2-only exception (no `server()`).
 - dataDir = `XDG_DATA_HOME || ~/.local/share` + plugin dir; config files honor
@@ -65,8 +67,8 @@ flagged UNVERIFIED.
 ## Gotchas (load-bearing)
 
 - npm release SUSPENDED (PO 02-12, the opencode npm account blocked by an agent):
-  no publish until lifted. guardtrail recovery-3j ready but unpublished. UNVERIFIED if
-  lifted as of 2026-12-03.
+  no publish until lifted; still suspended 03-12 (support silent). guardtrail
+  recovery-3j ready but unpublished.
 - A publish success line is not proof: re-verify the tarball on the official dist URL
   past the Fastly negative cache (~10 min) before announcing; the workflows fail loud on
   npm errors and never swallow them.
@@ -74,8 +76,9 @@ flagged UNVERIFIED.
   package.json once): tag only on the release commit.
 - A NEW package cannot be created by trusted publishing: the operator publishes the
   first version by hand, then the trusted publisher takes over.
-- The BLOCK of a re-review suspends the release train (the #174/0.34.6 incident): a
-  BLOCK in the box = stop the train.
+- The BLOCK of a re-review suspends the release train: the blocked PR holds the
+  tag, re-tag on the fixed commit (ref of the first incident UNVERIFIED - the
+  0.34.6 fix = the fyi-kind T2 incident).
 - mesh: wake resubscribes with backoff; revert tracking = event-based
   (session.revert.staged/cleared/committed); escalation by ROLE
   (escalateRole default "orchestrator"), disabled = EMPTY STRING ONLY.
@@ -88,4 +91,16 @@ flagged UNVERIFIED.
   unsupported event types with `as any`.
 - Zero personal data in committed artifacts (no hostname/username/address/mailbox).
 - Dependabot (mesh): grouped weekly, 7-day cooldown, never auto-merges; `@types/node`
-  never exceeds the max Node tested in CI.
+  never exceeds the max Node tested in CI; Babel 8 = ignore `@babel/*` semver-major
+  bumps (babel-preset-solid blocks it).
+- Merge discipline: `gh run watch <run-id> --exit-status` BEFORE merging, NEVER merge
+  on UNSTABLE/pending checks (the marginal coverage gate broke the main behind #16).
+- Lefthook pre-commit (gitleaks + biome): never `--no-verify` without PO OK.
+- Squash merge subject = `type: summary (#N)`; delete the remote branch after the
+  merge (squash orphans it).
+- TUI tone grammar lives in BOTH layers: the formatter AND the renderer
+  (`value` = theme.text.muted); a one-layer fix = verify the other (bug #20).
+- guardtrail: closing a promotion = append `{"id": ...}` to `<dataDir>/enforced.jsonl`;
+  the fold = no glyphs, the signals = omitted at rest.
+- `copilot-instructions.md` = present on the 4 repos (merged 03-12) = the code
+  review guidance source.
