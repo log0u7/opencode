@@ -44,7 +44,9 @@ CONTRIBUTING + docker repo + transcripts 03-12.
 ## Workspace
 
 - Work temp: `github/candlepin/tmp/candlepin/` (persistent; never /tmp).
-- Worktrees: `git worktree add <clone>/wt/<topic> -b <topic>`.
+- Worktrees: `git worktree add <clone>/wt/<topic> -b <topic>` (the wt-layout
+  migration target 03-12; before this repo migrates the old
+  `~/projets/wt/<repo>/<topic>` still applies).
 
 ## Gotchas (load-bearing)
 
@@ -59,5 +61,5 @@ CONTRIBUTING + docker repo + transcripts 03-12.
 
 ## Watch (open items)
 
-- PR #5856 closed unmerged 25-11 (closure reason UNVERIFIED); successor watch =
-  PR #5858 (open since 25-11, subject UNVERIFIED, automation in place).
+- PR #5856 CLOSED unmerged 25-11 (verified API, mergedAt null); successor =
+  PR #5858 OPEN "Bump Tomcat runtime to 10.1.62 (16 CVE fixes)" (verified 03-12).

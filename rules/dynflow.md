@@ -32,10 +32,14 @@ this file adds dynflow specifics. Sources: fork git log + blog + transcripts 03-
 ## Workspace
 
 - Work temp: `github/Dynflow/tmp/dynflow/` (persistent; never /tmp).
-- Worktrees: `git worktree add <clone>/wt/<topic> -b <topic>`.
+- Worktrees: `git worktree add <clone>/wt/<topic> -b <topic>` (the wt-layout
+  migration target 03-12; before this repo migrates the old
+  `~/projets/wt/<repo>/<topic>` still applies).
 
 ## Gotchas
 
 - Bats world-termination tests under concurrent-ruby 1.3: the 60s window is too
-  small by design pressure, not by bug - the maintainer's structural fix = the
-  watchdog on a dedicated short-lived thread (#475).
+  small by design pressure, not by bug. Upstream history: our window-widen PR #473
+  (pin-only), the maintainer's structural fix = #475 "Ensure world termination
+  completes under IO saturation" (012510a: the watchdog on a dedicated
+  short-lived thread).
