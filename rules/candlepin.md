@@ -56,8 +56,10 @@ CONTRIBUTING + docker repo + transcripts 03-12.
   `build/candlepin.conf` that the release does not ship).
 - Tomcat tarball versions may be missing on archive.apache.org - check BEFORE
   picking a version.
-- The committed `AGENTS.md` at the fork root = migrate: its content moves to this
-  zone file, the fork copy gets removed (public-fork hygiene, PO 03-12).
+- The fork carries the UPSTREAM `AGENTS.md` (sbakaj@redhat.com, "Unified AI agent
+  instructions", 23-09) = the project's own file, DO NOT remove. Load this zone
+  file alongside it via the per-repo `.opencode/opencode.json` instructions (the
+  symlink pattern does not apply when a real upstream AGENTS.md exists).
 
 ## Watch (open items)
 

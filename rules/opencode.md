@@ -79,8 +79,6 @@ rules stay in force; this file ADDS lane-specific rules. Sources: memory lessons
   fix = normal, do not chase.
 - `triage-slop.yml`: a PR flagged with the `slop` label = closed AND scrubbed
   (title/body replaced by "ai slop", the comment left). Do not fight the scrub.
-- Fork-clone hygiene: the `.opencode/*` fixtures (45 files) were once deleted by
-  unknown local changes - they are restored, do not clean them again.
 - Post-comment ritual: after EVERY upstream comment posted = verify the body
   char-exact + 3 style greps (0 em dash, 0 ": " in prose, 0 ", and|or").
 - Fork-clone hygiene: the `.opencode/*` fixtures (45 files as of 03-12) were once

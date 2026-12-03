@@ -38,6 +38,20 @@ stay in force; this file ADDS family rules. Sources: repos + blog + transcripts 
   `HELM_IMAGE_TAG` env only. New GHCR package = private by default, flip public in
   the UI (the API does not expose visibility) or kind/CI pulls 403.
 
+## foreman-kubernetes (repo specifics)
+
+- Build and test: `make lint`, `make setup-test-env` + `make setup-kind` +
+  `make test`, diagnostics `make diagnostics`, cleanup `make teardown-kind`.
+  Integration = native Linux AMD64, defaults to Podman (see docs/quick-start.md).
+- Test deps = `pip install -r tests/requirements.txt` ALWAYS (pytest-helm-charts:
+  the `kube_cluster` fixture comes from that package); a plain
+  `pip install pytest` fails the suite with a missing-fixture error.
+- Pointers: `README.md` = scope/boundaries/status (experimental, unsupported);
+  `CONTRIBUTING.md` + `.github/PULL_REQUEST_TEMPLATE.md` = contribution guidance;
+  `docs/roadmap.md` = intended high-level sequence (not a live tracker; the linked
+  issues + project board = current status).
+- Work happens on the `develop` branch (not main).
+
 ## The k8s companion strategy (decision 03-12)
 
 - The #4/#6/#7 chart series = COMPANION reshape after the #3 merge: our chart
