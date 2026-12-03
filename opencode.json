@@ -12,7 +12,7 @@
   "plugins": [
     "./plugins/caveman",
     "@slkiser/opencode-quota@6.3.0",
-    "~/projets/github/logout/opencode-guardtrail",
+    "~/projets/logout/opencode-guardtrail",
     {"package": "@log0u7/opencode-mesh@0.34.9", "options": {"bind": "lan", "debugWake": true}},
     {"package": "@log0u7/opencode-memory@0.26.3", "options": {"caveman": "auto"}},
     "@log0u7/opencode-watt@0.7.0",
@@ -66,6 +66,7 @@
     { "action": "edit", "resource": "*", "effect": "allow" },
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "/home/logout/projets/**/tmp/**", "effect": "allow" },
     { "action": "skill", "resource": "node*", "effect": "deny" },
     { "action": "skill", "resource": "fastify", "effect": "deny" },
     { "action": "skill", "resource": "snipgrapher", "effect": "deny" },

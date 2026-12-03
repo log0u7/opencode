@@ -209,7 +209,8 @@ Todo list is single truth for "where are we": read before act, update the moment
 
 ## Temporary files
 
-- Temp file and dir: `/tmp/opencode/<project-name>/`. One subdir per project/task (never dump straight in generic base, never loose in `/tmp`); make it, work inside, clean up when task ends. Ruled: harness note prefers `/tmp/opencode` base, project subdir stops collision.
+- Work temp = `<owner-dir>/tmp/<repo>/` where owner-dir = where the repo lives: `github/theforeman/tmp/foreman/`, `gitlab/6admin.io/docker/tmp/candlepin/`, `logout/tmp/quartermaster/`; the config repo → `logout/tmp/opencode-config/`. One subdir per repo, task subdirs inside as needed; clean up when the task ends. Dirs are created on demand.
+- Why: `/tmp` dies at reboot (payload lesson 2026-12-02) - work payloads NEVER go to `/tmp` or `/tmp/opencode`, they go to the projects tmp (persistent, pre-allowed by the `projets/**/tmp/**` permission).
 
 ## Live-state mutation safety
 
@@ -303,6 +304,9 @@ Two agent sessions touching same repo clone caused real harm (wrong-branch commi
 ## GitHub forks layout
 
 - Personal ORIGINAL project clones live under `~/projets/logout/<repo>` (convention: `logout/` = own original projects, fork=false). Forks of third-party repos and upstream clones live under `~/projets/github/<owner>/<repo>` (owner = GitHub owner, exact case). NEVER clone straight into `~/projets/github/` root or `~/projets/logout/` is for originals only.
+- Namespace shims: `~/projets/github/log0u7` AND `~/projets/gitlab/log0u7` = symlinks to `~/projets/logout/` (legacy navigation, kept). A config-repo alias: `~/projets/logout/opencode-config → ~/.config/opencode` (navigation only; the GitHub repo = log0u7/opencode, the local label = not the repo name). Worktrees of the config repo stay OUT of `~/.config/opencode/wt/` (tiny repo, direct commits).
+- Navigation aliases in `logout/` pointing at fork/upstream zones = convenience only; the target path = canonical.
+- Exception (PO 2026-12-03): `fluolight` lives in `~/projets/arduino/fluolight` (own original, not moved).
 - GitLab-hosted repo: `~/projets/gitlab/<group>/<repo>` (not same as `github/<owner>/`).
 - Before clone any repo under `~/projets/`: check local clone exists first (`ls` sibling dirs), reuse it.
 
