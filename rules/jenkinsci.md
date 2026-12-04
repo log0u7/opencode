@@ -3,15 +3,16 @@
 Applies to: `~/projets/github/jenkinsci/jenkins` (fork, origin log0u7/jenkins,
 upstream jenkinsci/jenkins) + the plugin-adoption lane
 (`jenkins-infra/repository-permissions-updater` target, drafts in `~/projets/jenkins/`).
-Lane owner: `jenkins` (po, team:jenkins). Global AGENTS.md rules stay in force; this
-file ADDS lane rules. Sources: operator drafts + transcripts 03-12; unproven items
-flagged UNVERIFIED.
+Lane owners (split per PO 27-11, DM b7a10f5c): `jenkins` (po) = the core PR lane;
+`jenkins-plugins` (po) = the plugin-adoption lane (NOT the jenkins agent). Global
+AGENTS.md rules stay in force; this file ADDS lane rules. Sources: operator drafts +
+lane-owner review 04-12; unproven items flagged UNVERIFIED.
 
 ## Scope and lane
 
 - ZERO write on public jenkinsci repos before a human PO GO (rule #5856); all work
-  local/read-only until GO. The plugin-adoption lane = fully delegated to the
-  `jenkins` agent (PO 26-11: "la lane est 100% la tienne") - delegation is NOT the GO.
+  local/read-only until GO. The plugin-adoption lane = delegated to the
+  `jenkins-plugins` agent (PO 27-11) - delegation is NOT the GO.
 - Relance texts = approved by the PO first, every time. Watchers (gh pr checks
   --watch background, notifications poller) die with the session - re-check on wake.
 - Identity for upstream writes: GitHub + Jenkins infra id `log0u7`; CONFIRM with the
@@ -57,9 +58,9 @@ flagged UNVERIFIED.
 
 - Work temp: `github/jenkinsci/tmp/jenkins/` (persistent; NEVER /tmp - an old
   relance payload died in /tmp/opencode once, lesson 02-12).
-- Worktrees: `git worktree add <clone>/wt/<topic> -b <topic>` (the open PR worktree
-  migrates at the wt-layout move; PO ledger: the current `~/projets/wt/jenkins/11669-crumb`
-  = a normal migration target).
+- Worktrees: `git worktree add <clone>/wt/<topic> -b <topic>` (the wt-layout
+  migration done 03-12; the open PR worktree = `<clone>/wt/11669-crumb`,
+  f6e68cb on branch 11669-crumb-startup).
 
 ## Gotchas (load-bearing)
 
@@ -71,16 +72,17 @@ flagged UNVERIFIED.
   breaks builds - delete the gitignored `node/` and re-run.
 - Check routine before claiming "nothing new": notifications (repo-filtered) +
   reviews + unresolved review threads; Copilot posts as REVIEW, not as PR comment.
-- Fork master can lag upstream ~2 weeks (last fetch 19-11) - fetch before branch
-  bases. UNVERIFIED how far upstream moved since.
-
-## Lane state (as of 03-12, volatile - verify before acting)
-
-- PR #27787 (fail closed in CrumbFilter, fixes #11669/JENKINS-63385): OPEN, CI green,
-  MarkEWaite validation cited, merge blocked on daniel-beck security review
-  (possibly months). Watch cadence = external veille, months-scale delay normal.
-- PR #26017 (agent-secret endpoint): our relance posted 16-11, Copilot finding fixed
-  19-11, awaiting mawinter69 re-review (CHANGES_REQUESTED).
-- Merged: #27432, #27331 (26-09, MarkEWaite approved).
+- Fork master can lag upstream: fork = 58b54e94f8 (18-11) vs upstream = a1a9353f09
+  (03-12) = 101 commits behind (his fetch 04-12). Fetch before branch bases.
+- PR #27787 (fail closed in CrumbFilter, fixes #11669/JENKINS-63385): OPEN, worktree
+  `<clone>/wt/11669-crumb`, CI green, MarkEWaite validation cited, merge blocked on
+  daniel-beck security review (months-scale delay normal). Watch cadence = external
+  veille.
+- PR #26017 (agent-secret endpoint): our relance posted 16-11, Copilot finding
+  fixed 19-11; MarkEWaite relaunched the Copilot review 02-12 01:08Z = verdict
+  "Changes recommended" with 1 LOW open (a missing
+  `@Restricted(NoExternalUse.class)` on doAgentSecret = a one-liner); the medium
+  cache point = RESOLVED; mawinter69 = still silent.
+- Merged: #27432, #27331 (25-09, MarkEWaite approved).
 - Plugin adoption: prometheus (reco) + reverse-proxy-auth finalists; mail + RPU
-  drafts ready; board state=idle, BLOCKED[PO:choix + GO humain].
+  drafts ready; the lane = jenkins-plugins's, its board carries the state.
