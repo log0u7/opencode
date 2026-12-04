@@ -67,6 +67,7 @@
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
     { "action": "external_directory", "resource": "/home/logout/projets/**/tmp/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "/home/logout/.opencode/plan/**", "effect": "allow" },
     { "action": "skill", "resource": "node*", "effect": "deny" },
     { "action": "skill", "resource": "fastify", "effect": "deny" },
     { "action": "skill", "resource": "snipgrapher", "effect": "deny" },
