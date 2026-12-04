@@ -287,7 +287,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e COREPACK_ENABLE_DOWNL
 
 Two agent sessions touching same repo clone caused real harm (wrong-branch commits, orphaned tags, mid-plan PR merge). Hard rules till lead says else:
 
-- **Worktree path rule**: `git worktree add ~/projets/wt/<repo>/<topic> -b <topic>` from main clone. One worktree = one session. Main clone stays on `main`.
+- **Worktree path rule**: `git worktree add <clone>/wt/<topic> -b <topic>` from the main clone (the clone lives under `~/projets/logout/<repo>`, `~/projets/github/<owner>/<repo>` or `~/projets/gitlab/<group>/<repo>`). One worktree = one session. Main clone stays on `main`. The old flat `~/projets/wt/` area = migrated out (2026-12-03); the config-discovery of a session inside `<clone>/wt/<topic>` merges the clone's `.opencode/opencode.json` (root-down walk), so per-repo permissions and the zone rules load with zero path rules.
 - **Tag re-push**: NEVER re-push existing tag without `git ls-remote` + `protected_tags` check; protected `v*` tag deleted via platform API, never git.
 - **Lifecycle**: push/integrate from worktree; remove worktree once merged. Verify before any commit: `git branch --show-current` + `git status` + `git reflog -5`; re-check after every pause.
 - **Release tag only AFTER merge**, on exact main commit, pushed one by one. Squash merge orphans pre-merge tag. Dependabot PR: bot preps, human approves then merges, no auto-merge.
